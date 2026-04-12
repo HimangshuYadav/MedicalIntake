@@ -1,3 +1,12 @@
+---
+title: Medical Triage Assistant
+emoji: 🏥
+colorFrom: blue
+colorTo: green
+sdk: docker
+app_port: 7860
+---
+
 # Medical Triage Assistant (OpenEnv)
 
 Synthetic **triage-only** benchmark for AI agents: given a brief intake-style case, choose **urgency** (low → critical) and **disposition** (self care, primary care, urgent care, emergency department), with short **safe rationale** and optional **clarifying questions**. This environment models real clinical **intake / telephone triage** workflows: prioritization and next-step guidance—not diagnosis, not prescribing, and not a toy game.
