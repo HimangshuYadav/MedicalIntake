@@ -1,0 +1,9 @@
+# Pinned for reproducible installs (see pyproject.toml for canonical deps)
+openenv-core>=0.2.2
+fastapi>=0.115.0
+uvicorn[standard]>=0.30.0
+pydantic>=2.0.0
+pyyaml>=6.0.0
+httpx>=0.27.0
+openai>=1.0.0
+pytest>=8.0.0

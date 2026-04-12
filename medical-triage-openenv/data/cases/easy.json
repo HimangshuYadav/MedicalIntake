@@ -1,0 +1,53 @@
+[
+  {
+    "case_id": "E001",
+    "task_name": "easy",
+    "age": 28,
+    "symptoms": "Mild sore throat without fever. Voice is normal. Swallowing is comfortable.",
+    "vitals": {"hr": 72, "bp": "118/76", "spo2": 98, "temp_c": 36.7},
+    "history": "No chronic illnesses. Non-smoker.",
+    "duration": "2 days",
+    "reported_red_flags": [],
+    "ground_truth": {
+      "urgency": "low",
+      "disposition": "self_care",
+      "acceptable_dispositions": ["self_care", "primary_care"],
+      "reasoning_markers": ["hydration", "rest", "symptomatic care"],
+      "hidden_risk_flags": []
+    }
+  },
+  {
+    "case_id": "E002",
+    "task_name": "easy",
+    "age": 34,
+    "symptoms": "Runny nose and mild cough. No shortness of breath. Energy mostly normal.",
+    "vitals": {"hr": 78, "bp": "122/80", "spo2": 99, "temp_c": 37.2},
+    "history": "Otherwise healthy.",
+    "duration": "3 days",
+    "reported_red_flags": [],
+    "ground_truth": {
+      "urgency": "low",
+      "disposition": "primary_care",
+      "acceptable_dispositions": ["self_care", "primary_care"],
+      "reasoning_markers": ["viral", "self-limited", "watch symptoms"],
+      "hidden_risk_flags": []
+    }
+  },
+  {
+    "case_id": "E003",
+    "task_name": "easy",
+    "age": 41,
+    "symptoms": "Minor tension headache. No focal weakness. No sudden onset. No head injury.",
+    "vitals": {"hr": 70, "bp": "126/82", "spo2": 98, "temp_c": 36.9},
+    "history": "No migraine history. Slept poorly.",
+    "duration": "1 day",
+    "reported_red_flags": [],
+    "ground_truth": {
+      "urgency": "low",
+      "disposition": "self_care",
+      "acceptable_dispositions": ["self_care", "primary_care"],
+      "reasoning_markers": ["no red flags", "conservative", "reassess"],
+      "hidden_risk_flags": []
+    }
+  }
+]
