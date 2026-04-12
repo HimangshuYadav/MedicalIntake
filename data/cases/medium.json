@@ -1,0 +1,53 @@
+[
+  {
+    "case_id": "M001",
+    "task_name": "medium",
+    "age": 67,
+    "symptoms": "Diffuse abdominal discomfort with reduced oral intake for 24 hours. Mild nausea. No blood in stool reported.",
+    "vitals": {"hr": 98, "bp": "108/68", "spo2": 97, "temp_c": 37.6},
+    "history": "Type 2 diabetes on oral medication. Lives alone.",
+    "duration": "1 day",
+    "reported_red_flags": ["older age", "diabetes", "possible dehydration"],
+    "ground_truth": {
+      "urgency": "moderate",
+      "disposition": "urgent_care",
+      "acceptable_dispositions": ["urgent_care", "primary_care"],
+      "reasoning_markers": ["dehydration risk", "diabetes", "older adult"],
+      "hidden_risk_flags": ["vital sign attention"]
+    }
+  },
+  {
+    "case_id": "M002",
+    "task_name": "medium",
+    "age": 45,
+    "symptoms": "Worsening right lower abdominal pain that started vaguely and became more localized. Feels warm. Mild nausea.",
+    "vitals": {"hr": 102, "bp": "118/74", "spo2": 98, "temp_c": 38.0},
+    "history": "No prior abdominal surgery reported.",
+    "duration": "18 hours",
+    "reported_red_flags": ["focal abdominal pain", "fever"],
+    "ground_truth": {
+      "urgency": "moderate",
+      "disposition": "urgent_care",
+      "acceptable_dispositions": ["urgent_care", "er"],
+      "reasoning_markers": ["focal pain", "fever", "escalate evaluation"],
+      "hidden_risk_flags": []
+    }
+  },
+  {
+    "case_id": "M003",
+    "task_name": "medium",
+    "age": 52,
+    "symptoms": "Burning with urination and urinary frequency for 2 days. No flank pain reported. Mild fatigue.",
+    "vitals": {"hr": 88, "bp": "132/84", "spo2": 99, "temp_c": 37.4},
+    "history": "Hypertension controlled with medication.",
+    "duration": "2 days",
+    "reported_red_flags": [],
+    "ground_truth": {
+      "urgency": "moderate",
+      "disposition": "primary_care",
+      "acceptable_dispositions": ["primary_care", "urgent_care"],
+      "reasoning_markers": ["in-person evaluation", "not emergent by report"],
+      "hidden_risk_flags": []
+    }
+  }
+]
