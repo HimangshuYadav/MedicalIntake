@@ -21,7 +21,7 @@ except ImportError:  # pragma: no cover
 
 
 BENCHMARK = os.environ.get("BENCHMARK_NAME", "medical_triage_assistant")
-API_BASE = os.environ.get("API_BASE_URL", "http://127.0.0.1:7860").rstrip("/")
+API_BASE = os.environ.get("ENV_BASE_URL", "http://127.0.0.1:7860").rstrip("/")
 MODEL_NAME = os.environ.get("MODEL_NAME", "gpt-4o-mini")
 MAX_STEPS = 5
 
@@ -85,11 +85,13 @@ def _fallback_action(task: str, symptoms: str) -> dict[str, Any]:
 
 
 def _call_llm(symptoms: str, task: str, history: list[dict[str, Any]]) -> dict[str, Any]:
-    key = os.environ.get("HF_TOKEN") or os.environ.get("API_KEY") or ""
-    base_url = os.environ.get("API_BASE_URL", "https://api.openai.com/v1")
-    if not key or OpenAI is None:
+    if "API_KEY" not in os.environ or "API_BASE_URL" not in os.environ or OpenAI is None:
         return _fallback_action(task, symptoms)
-    client = OpenAI(base_url=base_url, api_key=key)
+    
+    client = OpenAI(
+        base_url=os.environ["API_BASE_URL"],
+        api_key=os.environ["API_KEY"],
+    )
     sys_msg = (
         "You are a triage assistant. Do NOT diagnose or prescribe medications. "
         "Output ONLY a single JSON object with keys: intent, urgency_level, disposition, "

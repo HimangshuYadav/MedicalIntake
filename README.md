@@ -117,9 +117,10 @@ openenv validate --url http://127.0.0.1:7860
 Set API keys and (for a remote OpenAI-compatible endpoint) base URL:
 
 ```bash
-export API_BASE_URL=http://127.0.0.1:7860
+export ENV_BASE_URL=http://127.0.0.1:7860
 export MODEL_NAME=gpt-4o-mini
-export API_KEY=...   # or HF_TOKEN for Hugging Face endpoints
+export API_BASE_URL=https://api.openai.com/v1
+export API_KEY=...   # your OpenAI key
 
 python inference.py
 ```
